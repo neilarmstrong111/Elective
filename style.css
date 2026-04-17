@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  background: black;
+  color: lime;
+  font-family: Arial;
+}
+
+.fade {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.content {
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}

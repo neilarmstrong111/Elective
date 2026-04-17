@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+
+<style>
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+</style>
+
+</head>
+
+<body onload="matrix()">
+
+<!-- MATRIX BACKGROUND -->
+<canvas id="c"></canvas>
+
+<div class="content fade">
+
+<h1>Why It Matters</h1>
+
+<p>
+Infrastructure directly affects people's lives. Project CREATE helps build a safer and better future for communities.
+</p>
+
+</div>
+
+<!-- MATRIX SCRIPT -->
+<script>
+function matrix() {
+  const c = document.getElementById("c");
+  const ctx = c.getContext("2d");
+
+  c.height = window.innerHeight;
+  c.width = window.innerWidth;
+
+  let letters = "01CREATEENGINEERING";
+  letters = letters.split("");
+
+  let fontSize = 14;
+  let columns = c.width / fontSize;
+
+  let drops = [];
+
+  for (let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+  function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = "lime";
+    ctx.font = fontSize + "px arial";
+
+    for (let i = 0; i < drops.length; i++) {
+      let text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > c.height && Math.random() > 0.975)
+        drops[i] = 0;
+
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 35);
+}
+</script>
+
+</body>
+</html>

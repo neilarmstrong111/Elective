@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  margin: 0;
+  color: lime;
+  font-family: Arial;
+  background: black;
+  overflow: hidden;
+}
+
+/* fade animation */
+.fade {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* matrix background */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+.content {
+  position: relative;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body onload="matrix()">
+
+<canvas id="c"></canvas>
+
+<div class="content fade">
+
+<h1>About Civil Engineering</h1>
+
+<p>
+Civil Engineering is the foundation of modern society. It focuses on designing, building, and maintaining infrastructure such as roads, bridges, buildings, and water systems. Engineers ensure safety, sustainability, and efficiency in every structure.
+</p>
+
+</div>
+
+<script>
+// MATRIX EFFECT
+function matrix() {
+  const c = document.getElementById("c");
+  const ctx = c.getContext("2d");
+
+  c.height = window.innerHeight;
+  c.width = window.innerWidth;
+
+  let letters = "01CREATEENGINEERING";
+  letters = letters.split("");
+
+  let fontSize = 14;
+  let columns = c.width / fontSize;
+
+  let drops = [];
+
+  for (let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+  function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = "lime";
+    ctx.font = fontSize + "px arial";
+
+    for (let i = 0; i < drops.length; i++) {
+      let text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > c.height && Math.random() > 0.975)
+        drops[i] = 0;
+
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 35);
+}
+</script>
+
+</body>
+</html>

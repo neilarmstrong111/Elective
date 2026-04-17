@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+
+<style>
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+</style>
+
+</head>
+
+<body onload="matrix()">
+
+<!-- MATRIX BACKGROUND -->
+<canvas id="c"></canvas>
+
+<div class="content fade">
+
+<h1>Goals</h1>
+
+<h2>General Goal</h2>
+<p>To promote responsible, innovative, and sustainable civil engineering practices...</p>
+
+<h2>Specific Goals</h2>
+<ul>
+<li>Ensure structural safety</li>
+<li>Promote sustainability</li>
+<li>Encourage innovation</li>
+<li>Develop skilled engineers</li>
+<li>Support community development</li>
+<li>Raise awareness</li>
+<li>Strengthen environmental responsibility</li>
+</ul>
+
+</div>
+
+<!-- MATRIX SCRIPT -->
+<script>
+function matrix() {
+  const c = document.getElementById("c");
+  const ctx = c.getContext("2d");
+
+  c.height = window.innerHeight;
+  c.width = window.innerWidth;
+
+  let letters = "01CREATEENGINEERING";
+  letters = letters.split("");
+
+  let fontSize = 14;
+  let columns = c.width / fontSize;
+
+  let drops = [];
+
+  for (let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+  function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = "lime";
+    ctx.font = fontSize + "px arial";
+
+    for (let i = 0; i < drops.length; i++) {
+      let text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > c.height && Math.random() > 0.975)
+        drops[i] = 0;
+
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 35);
+}
+</script>
+
+</body>
+</html>
